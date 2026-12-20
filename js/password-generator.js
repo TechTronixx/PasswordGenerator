@@ -231,7 +231,7 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// Theme toggle — dark-first, persists to localStorage
+// Theme toggle — respects system preference, persists to localStorage
 (function initTheme() {
   const root   = document.documentElement;
   const btn    = document.getElementById("theme-toggle");
@@ -242,12 +242,10 @@ document.addEventListener("keydown", (e) => {
     root.setAttribute("data-theme", dark ? "dark" : "light");
     icon.setAttribute("icon", dark ? "lucide:sun" : "lucide:moon");
     btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
-    document.querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", dark ? "#0a0a0f" : "#f5f3f0");
   }
 
-  // Default to dark unless explicitly set to light
-  const prefersDark = stored !== "light";
+  const prefersDark =
+    stored === "dark" || (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches);
   applyTheme(prefersDark);
 
   btn.addEventListener("click", () => {
